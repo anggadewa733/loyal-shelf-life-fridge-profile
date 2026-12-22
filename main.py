@@ -1,26 +1,29 @@
 """Your Fridge Writes Your Dating Profile — make.fun entry.
 
-One line, at most 200 characters. The fridge sells its owner on the
-one irreplaceable thing still inside it: the wedding cake top tier,
-still labeled "anniversary" three years after the divorce. Loyalty is
-the pitch, shelf life is the punchline, and the profile closes with
-the swipe-right call to action a real dating profile would use.
+One line, at most 200 characters. The fridge sells its owner with the
+earnest dating-profile trait "emotionally available," then proves it
+with the one irreplaceable thing still inside it: the wedding cake,
+still labeled "anniversary" three years after the divorce, which he
+still visits at 2 a.m. The punchline is the visit itself — a concrete
+scene a reader decodes in one pass, no pun to unpack — and the profile
+closes with the swipe-right call to action a real profile would use.
 """
 
 import os
 from pathlib import Path
 
 ENTRY = (
-    'Loyal: wedding top tier still labeled "anniversary," three years '
-    "post-divorce — swipe right if you want that shelf life."
+    'Emotionally available: 3 years post-divorce, he still visits the '
+    'wedding cake in me labeled "anniversary" at 2 a.m. Swipe right.'
 )
 
 MAX_CHARS = 200
 # Open one-liner band: 50-65% of the cap.
 MIN_BAND = 100
 MAX_BAND = 130
-DATING_TERMS = ("loyal", "swipe right", "shelf life")
-STAKES_TERMS = ("wedding top tier", "anniversary", "post-divorce")
+DATING_TERMS = ("emotionally available", "swipe right")
+STAKES_TERMS = ("wedding cake", "anniversary", "post-divorce")
+COUNT_TERMS = ("3 years", "2 a.m.")
 
 
 def check(entry: str) -> None:
@@ -29,17 +32,21 @@ def check(entry: str) -> None:
     assert MIN_BAND <= len(entry) <= MAX_BAND, (
         f"{len(entry)} chars outside {MIN_BAND}-{MAX_BAND} band"
     )
-    # The profile must open as a dating-profile trait, not a complaint.
-    assert entry.startswith("Loyal:"), "dating-profile trait must open"
+    # The profile must open as an earnest dating-profile trait.
+    assert entry.startswith("Emotionally available:"), "trait must open"
     lowered = entry.lower()
     hits = [term for term in DATING_TERMS if term in lowered]
     assert len(hits) >= 2, f"only {len(hits)} dating terms: {hits}"
     for term in STAKES_TERMS:
         assert term in lowered, f"stakes-max term missing: {term}"
-    # The three-year count is the indictment; keep it specific.
-    assert "three years post-divorce" in entry, "specific count missing"
-    # Ending must be the shelf-life punchline, never abstract/time.
-    assert entry.endswith("shelf life."), "ending punchline changed"
+    # Two counts carry the indictment: years kept, hour of the visit.
+    # Either one alone reads as a cute observation, not a punchline.
+    for term in COUNT_TERMS:
+        assert term in entry, f"specific count missing: {term}"
+    # The visit is the one-pass punchline; keep the scene intact.
+    assert "visits the wedding cake in me" in entry, "scene changed"
+    # Ending must be the dating call to action, never abstract/time.
+    assert entry.endswith("Swipe right."), "ending punchline changed"
 
 
 def main() -> None:
